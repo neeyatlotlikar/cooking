@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}{{ recipe.title }} · Neeyat's Cooking Journal{% endblock %}
+{% block description %}{{ recipe.description }}{% endblock %}
+
+{% block content %}
+  <p><a href="index.html">← Back to Home</a></p>
+
+  <article>
+    <header class="recipe-header">
+      <h1>{{ recipe.title }}</h1>
+      <div class="recipe-meta">
+        {% for tag in recipe.tags %}
+          <span class="badge">{{ tag }}</span>
+        {% endfor %}
+        <span>Published {{ recipe.date.strftime("%d %B %Y").lstrip("0") }}</span>
+      </div>
+      {% if recipe.image %}
+        <img src="{{ recipe.image }}" alt="{{ recipe.title }}" />
+      {% endif %}
+    </header>
+
+    <div class="recipe-content">
+      {{ recipe.body_html | safe }}
+    </div>
+  </article>
+
+  <p><a href="index.html">← Back to Home</a></p>
+{% endblock %}
